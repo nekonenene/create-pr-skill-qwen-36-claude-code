@@ -2,17 +2,17 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Repository
+## リポジトリについて
 
-This is a practice repository for creating and experimenting with Claude Code skills. It currently contains no application code.
+このリポジトリは Claude Code のスキル作成・実験用の練習リポジトリです。現在はアプリケーションコードを含んでいません。
 
-## Configuration
+## 設定
 
-- **Local settings**: `.claude/settings.json` — uses a local Ollama-compatible server (`http://localhost:1234`) with model `qwen3.6-35b-a3b-ud-mlx`
-- **Permissions**: `.claude/settings.local.json` — pre-approves Go-related commands (`go mod`, `go build`, `go test`, `go fmt`, `go vet`, `go get`)
-- **Plans directory**: `./plans` — configured as the plans directory in settings
+- **ローカル設定**: `.claude/settings.json` — ローカルの Ollama 互換サーバー (`http://localhost:1234`) を使用し、モデルは `qwen3.6-35b-a3b-ud-mlx`
+- **権限**: `.claude/settings.local.json` — Go 関連コマンド (`go mod`, `go build`, `go test`, `go fmt`, `go vet`, `go get`) を事前承認
+- **plans ディレクトリ**: `./plans` — 設定で plans ディレクトリとして指定済み
 
-## Skills
+## スキル
 
-Custom skills are stored in `.claude/skills/`. Currently includes:
-- `create-pr` — creates a GitHub PR via `gh pr create` with conventional commit-style titles
+カスタムスキルは `.claude/skills/` に保存されます。現在含まれるスキル:
+- `create-pr` — conventional commit スタイルのタイトルで `gh pr create` により GitHub PR を作成

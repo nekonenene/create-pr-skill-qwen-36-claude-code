@@ -1,52 +1,52 @@
 ---
 name: create-pr
-description: Create a pull request on GitHub for the current branch. Use when the user asks to create a PR, open a pull request, or send changes for review.
+description: GitHub で現在のブランチのプルリクエストを作成する。ユーザーが PR 作成、プルリクエストオープン、レビュー用の変更送信を依頼したときに使用。
 disable-model-invocation: true
 allowed-tools: Bash(gh *), Bash(git *)
 ---
 
-# Create Pull Request
+# プルリクエストの作成
 
-Create a pull request for the current branch using GitHub CLI.
+GitHub CLI を使用して、現在のブランチのプルリクエストを作成する。
 
-## Steps
+## 手順
 
-1. **Check prerequisites**
-   - Verify GitHub CLI is authenticated: `gh auth status`
-   - Identify the current branch: `git branch --show-current`
-   - Identify the remote and base branch
+1. **前提条件の確認**
+   - GitHub CLI の認証状態を確認: `gh auth status`
+   - 現在のブランチを特定: `git branch --show-current`
+   - リモートとベースブランチを特定
 
-2. **Gather context**
-   - List commits on this branch since diverging from base: `git log --oneline <base>..HEAD`
-   - Show a summary of changes: `git diff --stat <base>...HEAD`
-   - Check if the branch is up to date with the base branch
+2. **コンテキストの収集**
+   - ベースから分岐後のコミット一覧: `git log --oneline <base>..HEAD`
+   - 変更のサマリー: `git diff --stat <base>...HEAD`
+   - ベースブランチと同期されているか確認
 
-3. **Determine base branch**
-   - Try to identify the default branch (main, master, or configured default)
-   - If the user specifies a base branch, use that instead
+3. **ベースブランチの決定**
+   - デフォルトブランチ (main, master, または設定済み) を特定しようとする
+   - ユーザーがベースブランチを指定した場合はそのブランチを使用
 
-4. **Create the PR**
-   - Draft a concise title and descriptive body based on the commits and changes
-   - Title format: `[type]: brief description of changes`
-   - Body should include: summary of changes, motivation, testing notes
-   - Use appropriate labels if applicable (e.g., `bugfix`, `feature`, `docs`)
-   - Create the PR: `gh pr create --base <base> --title "<title>" --body "<body>"`
+4. **PR の作成**
+   - コミットと変更に基づき、簡潔なタイトルと説明文をドラフト
+   - タイトル形式: `[type]: 変更の簡潔な説明`
+   - 本文には以下を含める: 変更の概要、動機、テストに関する備考
+   - 適切なラベルを使用 (例: `bugfix`, `feature`, `docs`)
+   - PR を作成: `gh pr create --base <base> --title "<title>" --body "<body>"`
 
-5. **Report results**
-   - Share the PR URL with the user
-   - Confirm the PR was created successfully
+5. **結果の報告**
+   - PR URL をユーザーに共有
+   - PR が正常に作成されたことを確認
 
-## Guidelines
+## ガイドライン
 
-- **Title**: Keep it under 70 characters, use conventional commit style (e.g., `feat:`, `fix:`, `refactor:`)
-- **Body**: Summarize what changed and why. Include any relevant context for reviewers.
-- **Draft PR**: If changes are WIP, create as draft: add `--draft` flag
-- **Labels**: Suggest relevant labels based on the type of changes
-- **Reviewers**: Ask the user if they want to add specific reviewers
-- **Branch**: Always delete the branch after merge is suggested as a follow-up option
+- **タイトル**: 70文字以内に抑え、conventional commit スタイルを使用 (例: `feat:`, `fix:`, `refactor:`)
+- **本文**: 何が変わったか、なぜ変わったかを要約。レビュアーに関連するコンテキストを含める
+- **ドラフト PR**: 作業中の場合は `--draft` フラグを付けてドラフトとして作成
+- **ラベル**: 変更の種類に応じて適切なラベルを提案
+- **レビュアー**: 特定のレビュアーを追加するかどうかユーザーに確認
+- **ブランチ**: マージ後にブランチ削除をフォローアップオプションとして提案
 
-## Error Handling
+## エラーハンドリング
 
-- If `gh auth status` fails, instruct the user to authenticate first
-- If the remote is not GitHub, inform the user and suggest setting up the remote
-- If the base branch cannot be determined, ask the user for clarification
+- `gh auth status` が失敗した場合は、ユーザーに認証を促す
+- リモートが GitHub ではない場合は、その旨を伝え、リモート設定を提案
+- ベースブランチが特定できない場合は、ユーザーに確認する

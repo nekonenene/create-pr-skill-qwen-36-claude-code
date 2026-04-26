@@ -10,8 +10,7 @@ This repository contains a Claude Code skill for automated pull request creation
 
 ```
 .claude/
-├── settings.json          # Permission allowlist for Go commands
-├── settings.local.json    # Local preferences (model overrides, etc.)
+├── settings.json          # Permission allowlist
 └── skills/
     └── create-pr/
         └── SKILL.md       # PR creation skill definition
@@ -27,7 +26,6 @@ Skills follow the Claude Code skill format: a `SKILL.md` file with YAML frontmat
 - **Validate syntax**: Install PyYAML (`pip install pyyaml`), then run the quick validator at `~/.claude/plugins/marketplaces/claude-plugins-official/plugins/skill-creator/skills/skill-creator/scripts/quick_validate.py`
 - **Package the skill**: Run `python -m scripts.package_skill <skill-path>` from the skill-creator plugin directory to produce a `.skill` distributable
 
-## Git Workflow
+## Git Rules
 
-- Branch naming: `create_skill_N` pattern used for iteration
-- Commit messages follow conventional commits style (e.g., `feat:`, `fix:`)
+- Commit messages should be in Japanese

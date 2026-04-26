@@ -17,9 +17,7 @@
 
 ## 設定
 
-- `.claude/settings.json` — プロジェクト設定。`localhost:1234` のローカルプロキシを指す環境変数（モデル: `qwen3.6-35b-a3b-ud-mlx`）を含む
-- `.claude/settings.local.json` — ローカル上書き設定（plans ディレクトリ、モーション削減など）
-- Go ツールチェーン (`go mod`, `go build`, `go test` など) 用のパーミッションは事前に設定済み
+- `.claude/settings.json` — プロジェクト設定。`localhost:1234` のローカルプロキシを指す環境変数（モデル: `qwen3.6-35b-a3b-ud-mlx`）、plans ディレクトリ、モーション削減などの設定を含む
 
 ## ワークフロー
 

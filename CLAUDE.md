@@ -1,31 +1,31 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+このファイルは、このリポジトリでコードを操作する際に Claude Code (claude.ai/code) へのガイダンスを提供します。
 
-## Repository Purpose
+## リポジトリの目的
 
-This repository contains a Claude Code skill for automated pull request creation on GitHub.
+このリポジトリは、GitHub への自動プルリクエスト作成用の Claude Code スキルを含みます。
 
-## Structure
+## 構造
 
 ```
 .claude/
-├── settings.json          # Permission allowlist
+├── settings.json          # 権限許可リスト
 └── skills/
     └── create-pr/
-        └── SKILL.md       # PR creation skill definition
+        └── SKILL.md       # PR 作成スキルの定義
 ```
 
-## Skill Architecture
+## スキルのアーキテクチャ
 
-Skills follow the Claude Code skill format: a `SKILL.md` file with YAML frontmatter (name, description, allowed-tools) and markdown instructions. The skill guides Claude through creating GitHub PRs via the `gh` CLI — checking git state, resolving base branches, generating titles/bodies from commit messages, and submitting the PR.
+スキルは Claude Code のスキル形式に従います：YAML フロントマター（name, description, allowed-tools）とマークダウン指示からなる `SKILL.md` ファイルです。このスキルは `gh` CLI を通じて GitHub PR を作成するワークフローを Claude にガイドします。
 
-## Common Operations
+## よく使う操作
 
-- **Edit the skill**: Modify `.claude/skills/create-pr/SKILL.md`
-- **Validate syntax**: Install PyYAML (`pip install pyyaml`), then run the quick validator at `~/.claude/plugins/marketplaces/claude-plugins-official/plugins/skill-creator/skills/skill-creator/scripts/quick_validate.py`
-- **Package the skill**: Run `python -m scripts.package_skill <skill-path>` from the skill-creator plugin directory to produce a `.skill` distributable
+- **スキルの編集**: `.claude/skills/create-pr/SKILL.md` を修正
+- **構文検証**: PyYAML をインストール（`pip install pyyaml`）後、クイックバリデータ `~/.claude/plugins/marketplaces/claude-plugins-official/plugins/skill-creator/skills/skill-creator/scripts/quick_validate.py` を実行
+- **スキルのパッケージ化**: skill-creator プラグインディレクトリから `python -m scripts.package_skill <スキルパス>` を実行して `.skill` 配布ファイルを生成
 
-## Git Rules
+## Git ルール
 
-- Commit messages should be in Japanese
+- コミットメッセージは日本語で書いてください

@@ -1,6 +1,6 @@
 ---
 name: create-pr
-description: Create a pull request on GitHub using the `gh` CLI. Use this skill when the user asks to "create a PR", "open a pull request", "make a pull request", "submit a PR", "create a merge request", "push for review", "merge this", "open a PR for X", or any variation of creating or submitting a pull request. Also use when the user says "this is ready for review", "can you open a PR", "I'm done with this feature", or mentions sending changes for review. Trigger even if the user doesn't explicitly mention GitHub — if they've made changes and want them reviewed or merged, use this skill.
+description: GitHubの `gh` CLI を用いてプルリクエストを作成する。ユーザーが「PRを作成して」「プルリクエストを開いて」「マージリクエストを作成して」「レビューに出して」「この変更をPRにして」「XのPRを開いて」などと依頼したときに使用。「レビュー準備できた」「PR開いて」「機能完成した」「レビューに出したい」といった表現でもトリガーする。GitHub を明示していない場合でも、変更を作ってレビューやマージを望んでいる場合はトリガーする。
 allowed-tools:
   - Bash(git *)
   - Bash(gh pr create *)
@@ -13,15 +13,15 @@ allowed-tools:
   - Bash(git status *)
 ---
 
-# Create PR
+# PR 作成
 
-Create a pull request on GitHub using the `gh` CLI tool. This skill handles the full workflow from checking git state to submitting the PR with a well-written title and description.
+GitHub の `gh` CLI ツールを用いてプルリクエストを作成する。git 状態の確認から PR のタイトル・本文の生成、提出までの一連のワークフローを処理する。
 
-## Workflow
+## ワークフロー
 
-### 1. Check Git State
+### 1. git 状態の確認
 
-Run these commands to understand the current state:
+現在の状態を把握するため次のコマンドを実行する：
 
 ```bash
 git branch --show-current
@@ -29,95 +29,95 @@ git log --oneline @{upstream}..HEAD 2>/dev/null || git log --oneline -10
 git status --short
 ```
 
-Determine:
-- **Current branch name** — if HEAD is detached, inform the user and suggest creating a branch
-- **Commits to include** — list them for the user to confirm, or use if already pushed
-- **Uncommitted changes** — if any exist, ask the user whether to commit them first
-- **Upstream tracking** — check if the branch is already pushed
+確認すべきポイント：
+- **現在のブランチ名** — HEAD が detached ならユーザーに通知し、ブランチ作成を提案
+- **含むコミット** — リストしてユーザーに確認、またはすでに push 済みならそのまま使用
+- **未コミットの変更** — 存在する場合は先にコミットするかどうかユーザーに確認
+- **upstream 追跡** — ブランチが既に push されているか確認
 
-### 2. Determine Base Branch
+### 2. ベースブランチの決定
 
-Resolve the target branch using this priority order:
-1. User-specified base branch (from the prompt)
-2. Remote's default (check `git remote show origin` or `git config --get branch.{current}.merge`)
-3. Common defaults: `main`, then `master`
+次の優先順位で対象ブランチを決定する：
+1. ユーザー指定のベースブランチ（プロンプトから）
+2. リモートのデフォルト（`git remote show origin` または `git config --get branch.{current}.merge` で確認）
+3. 一般的なデフォルト：`main`、次に `master`
 
-If the base branch cannot be determined automatically, ask the user.
+自動的に決定できない場合はユーザーに確認する。
 
-### 3. Push Branch (if needed)
+### 3. ブランチのプッシュ（必要時）
 
-If the branch is not yet pushed to the remote:
+ブランチがリモートにまだ push されていない場合：
 
 ```bash
 git push -u origin @{push-current}
 ```
 
-If the remote doesn't exist yet, create it first:
+リモートがまだ存在しない場合はまず作成：
 
 ```bash
 git push -u origin @{push-current} --force-with-lease
 ```
 
-### 4. Generate PR Title and Body
+### 4. PR タイトルと本文の生成
 
-**Title** — one line, concise, following conventional commit style:
-- Format: `<type>: <summary>` (e.g., `feat(auth): add OAuth2 login`)
-- If there are multiple commits, use the most significant one as the title
-- Keep it under 72 characters
+**タイトル** — 1行、簡潔に、conventional commit フォロー：
+- フォーマット：`<type>: <summary>`（例：`feat(auth): OAuthログインを追加`）
+- 複数のコミットがある場合は最も重要なものをタイトルに
+- 72文字以内に抑える
 
-**Body** — generate from commit messages:
+**本文** — コミットメッセージから生成：
 
 ```markdown
-## Summary
-<One sentence describing what this PR does>
+## 概要
+<このPRの目的を1文で>
 
-## Changes
-- <Bullet from commit 1>
-- <Bullet from commit 2>
+## 変更内容
+- <コミット1の内容>
+- <コミット2の内容>
 - ...
 
-## Test plan
-<Describe how to test, or "Automated tests cover this change">
+## テスト方法
+<テスト方法を記載、または「自動テストでカバーされています」>
 ```
 
-If the repo has a PR template (`.github/PULL_REQUEST_TEMPLATE.md`), follow its structure.
+リポジトリに PR テンプレート（`.github/PULL_REQUEST_TEMPLATE.md`）がある場合は、その構造に従う。
 
-### 5. Create the Pull Request
+### 5. プルリクエストの作成
 
 ```bash
 gh pr create \
-  --base <base-branch> \
-  --title "<title>" \
-  --body "<body>"
+  --base <ベースブランチ> \
+  --title "<タイトル>" \
+  --body "<本文>"
 ```
 
-If the user specified reviewers, labels, or other metadata:
+ユーザーが reviewer や label を指定している場合：
 
 ```bash
 gh pr create \
-  --base <base-branch> \
-  --title "<title>" \
-  --body "<body>" \
-  --reviewer <user> \
-  --label <label>
+  --base <ベースブランチ> \
+  --title "<タイトル>" \
+  --body "<本文>" \
+  --reviewer <ユーザー> \
+  --label <ラベル>
 ```
 
-### 6. Report Result
+### 6. 結果の報告
 
-Print the PR URL and a brief summary. Example:
+PR URL と簡単なサマリーを出力する。例：
 
-> Pull request created: https://github.com/<owner>/<repo>/pull/<number>
+> プルリクエストを作成しました: https://github.com/<owner>/<repo>/pull/<number>
 
-## Edge Cases
+## エッジケース
 
-- **No commits on branch**: If the branch has no new commits vs the base, ask the user whether they want to force-create the PR or if they need to commit first.
-- **PR already exists**: Check with `gh pr list --head @{push-current}`. If one exists, inform the user and offer to update it instead.
-- **Merge conflicts**: If `gh pr create` fails due to conflicts, inform the user and suggest rebasing or merging the base branch.
-- **No gh CLI**: If `gh` is not installed or not authenticated, inform the user and provide the manual steps.
-- **Detached HEAD**: Inform the user that a PR cannot be created from a detached HEAD state. Suggest creating a branch first.
+- **ブランチにコミットなし**: ベースに対して新しいコミットがない場合、force-create するかコミットが必要かユーザーに確認
+- **PR が既に存在**: `gh pr list --head @{push-current}` で確認。存在する場合はユーザーに通知し、更新するか確認
+- **マージ競合**: `gh pr create` が競合で失敗した場合、ユーザーに通知し、rebase またはマージを提案
+- **gh CLI 未設置**: `gh` がインストールされていない或未認証の場合、ユーザーに通知し手動手順を提供
+- **Detached HEAD**: detached HEAD 状態からは PR を作成できないことを通知。まずブランチ作成を提案
 
 ## Tips
 
-- Always confirm with the user before creating the PR if the title/body looks off. Show a preview.
-- If the user has a preferred PR format (e.g., specific sections), follow it.
-- For small fixup commits, consider squashing into the relevant commit before creating the PR — ask the user first.
+- PR のタイトル・本文を作成する前にユーザーに確認し、プレビューを見せる
+- ユーザーが特定の PR フォーマットを好む場合はそれに従う
+- 小さな fixup コミットがある場合は、PR 作成前に relevant なコミットに squash することを提案（まずユーザーに確認）
